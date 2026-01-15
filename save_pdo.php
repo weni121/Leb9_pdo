@@ -1,7 +1,7 @@
 <?php
+// ไฟล์: save_pdo.php
 include 'db_connect_pdo.php';
 
-// ================== GET DATA ==================
 $id = $_POST['id'] ?? null;
 $name = trim($_POST['name'] ?? '');
 $sex = $_POST['sex'] ?? '';
@@ -9,52 +9,21 @@ $phone = $_POST['phone'] ?? '';
 $email = $_POST['email'] ?? '';
 $birthday = $_POST['birthday'] ?? '';
 
-// ================== VALIDATION ==================
-if ($name === '') {
-    die("Name is required");
-}
+if ($name === '') die("Name is required");
 
-if ($sex === '') {
-    die("Gender is required");
-}
-
-// ================== SAVE ==================
 if ($id) {
-    $sql = "
-        UPDATE users 
-        SET name = :name,
-            sex = :sex,
-            phone = :phone,
-            email = :email,
-            birthday = :birthday
-        WHERE id = :id
-    ";
-
+    // Update Data
+    $sql = "UPDATE users SET name=?, sex=?, phone=?, email=?, birthday=? WHERE id=?";
     $stmt = $pdo->prepare($sql);
-    $stmt->execute([
-        ':name'     => $name,
-        ':sex'      => $sex,
-        ':phone'    => $phone,
-        ':email'    => $email,
-        ':birthday' => $birthday,
-        ':id'       => $id
-    ]);
+    $stmt->execute([$name, $sex, $phone, $email, $birthday, $id]);
 } else {
-    $sql = "
-        INSERT INTO users (name, sex, phone, email, birthday)
-        VALUES (:name, :sex, :phone, :email, :birthday)
-    ";
-
+    // Insert New Data
+    $sql = "INSERT INTO users (name, sex, phone, email, birthday) VALUES (?,?,?,?,?)";
     $stmt = $pdo->prepare($sql);
-    $stmt->execute([
-        ':name'     => $name,
-        ':sex'      => $sex,
-        ':phone'    => $phone,
-        ':email'    => $email,
-        ':birthday' => $birthday
-    ]);
+    $stmt->execute([$name, $sex, $phone, $email, $birthday]);
 }
 
-// ================== REDIRECT ==================
-header("Location: index_pdo.php");
+
+header("Location: show_users_pdo.php");
 exit;
+?>

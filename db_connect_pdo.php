@@ -1,19 +1,18 @@
 <?php
 $host = "localhost";
-$dbname = "your_database";   
-$user = "root";
-$pass = "";
+$dbname = "it67040233121";
+$user = "it67040233121";
+$pass = "R1X8V3T6";  
 
 try {
     $pdo = new PDO(
         "mysql:host=$host;dbname=$dbname;charset=utf8",
         $user,
-        $pass,
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-        ]
+        $pass
     );
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    
 } catch (PDOException $e) {
-    die("เชื่อมต่อฐานข้อมูลไม่ได้: " . $e->getMessage());
+    die("DB ERROR: " . $e->getMessage());
 }
+?>
